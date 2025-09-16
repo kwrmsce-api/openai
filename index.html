@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <title>OpenAI API中转站 |国内直连ChatGPT/GPT-4/GPT-4o API服务</title>
+    <meta name="description" content="专业OpenAI API中转服务，提供国内直连无需科学上网的ChatGPT/GPT-4/GPT-4o API接口。低延迟(50ms)、高稳定性(99.99%)、价格优惠(低至官方7折)，支持流式输出，适合企业和开发者使用，注册即送免费测试额度！">
+    <meta name="keywords" content="OpenAI API,API中转,ChatGPT API,GPT-4 API,GPT-4o API,国内直连OpenAI,API密钥,AI接口,OpenAI代理,国内OpenAI API服务,AI开发接口">
+    <meta property="og:title" content="【2025年官方推荐】OpenAI API中转站 | 国内直连GPT-4/ChatGPT API">
+    <meta property="og:description" content="专业OpenAI API中转平台，提供高速稳定的ChatGPT/GPT-4/GPT-3.5 API接口。国内直连，无需科学上网，企业级稳定性保障，API密钥即开即用！">
+    <meta property="og:url" content="https://jeniya.cn/">
+    <meta property="twitter:title" content="【2025年官方推荐】OpenAI API中转站 | 国内直连GPT-4/ChatGPT API">
+    <meta property="twitter:description" content="专业OpenAI API中转平台，提供高速稳定的ChatGPT/GPT-4/GPT-3.5 API接口。国内直连，无需科学上网，企业级稳定性保障，API密钥即开即用！">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charSet="utf-8" />
+    <meta http-equiv='content-language' content='zh-CN'>
+    <link rel="icon" href="/openai.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="msvalidate.01" content="425FA97B1C306E30117700826952CD3B" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0f1629;
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+        .container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            background: radial-gradient(circle at center, rgba(25, 33, 58, 0.8) 0%, rgba(15, 22, 41, 1) 70%);
+        }
+        .content {
+            text-align: center;
+            max-width: 900px;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1, h2, h3 {
+            color: #f8fafc;
+            margin-top: 1.5em;
+            margin-bottom: 0.7em;
+        }
+        h1 {
+            font-size: 48px;
+            background: linear-gradient(45deg, #0ea5e9, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            font-weight: 800;
+            position: relative;
+        }
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #0ea5e9, #6366f1);
+            border-radius: 2px;
+        }
+        p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+        .button {
+            display: inline-block;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e40af, #0ea5e9);
+            transition: all 0.4s ease-in-out;
+            z-index: -1;
+        }
+        .button:hover::before {
+            left: 0;
+        }
+        .button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.6);
+        }
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--color-1), var(--color-2));
+            z-index: -1;
+            opacity: 0.8;
+        }
+        .arrow-down {
+            position: absolute;
+            bottom: 20px;
+            cursor: pointer;
+            font-size: 32px;
+            color: #007bff;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* New Section Styles */
+        .markdown-content {
+            padding: 40px;
+            background-color: #1e293b;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            margin: 30px auto;
+            max-width: 800px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .markdown-content h2 {
+            font-size: 36px;
+            margin-top: 20px;
+        }
+        .markdown-content p, .markdown-content li {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .markdown-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 24px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .markdown-content th {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .markdown-content td {
+            border: 1px solid #334155;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        .markdown-content tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        .markdown-content pre {
+            background-color: #111827;
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            border: 1px solid #334155;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        .markdown-content code {
+            font-family: Consolas, Monaco, 'Andale Mono', monospace;
+            color: #38bdf8;
+        }
+
+        /* 简易API Highlight Style */
+        .zzzzapi-highlight {
+            font-weight: bold;
+            background-color: rgba(255, 215, 0, 0.4);
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+            padding: 0 5px;
+            border-radius: 4px;
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+            display: inline-block;
+            transform: scale(1.05);
+        }
+        
+        /* Link styling for zzzzapi-highlight */
+        a.zzzzapi-highlight {
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        
+        a.zzzzapi-highlight:hover {
+            background-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            transform: scale(1.1);
+        }
+
+        /* Section Styles */
+        .section-container {
+            margin: 40px 0;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background-position: center;
+            background-size: 200% 200%;
+            animation: gradientBackground 15s ease infinite;
+        }
+        
+        @keyframes gradientBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .section-container:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .section-1 {
+            background: linear-gradient(135deg, #1a365d 0%, #0c2d6b 100%);
+        }
+        
+        .section-2 {
+            background: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+        }
+        
+        .section-3 {
+            background: linear-gradient(135deg, #4a2c8f 0%, #5b21b6 100%);
+        }
+        
+        .section-4 {
+            background: linear-gradient(135deg, #92400e 0%, #78350f 100%);
+        }
+        
+        .section-5 {
+            background: linear-gradient(135deg, #831843 0%, #9d174d 100%);
+        }
+        
+        .section-6 {
+            background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
+        }
+
+        /* Mobile Styles */
+        @media screen and (max-width: 767px) {
+            .container {
+                min-height: auto;
+                padding-top: 150px;
+                padding-bottom: 20px;
+            }
+            h1 {
+                font-size: 36px;
+            }
+            p {
+                font-size: 18px;
+            }
+            .button {
+                font-size: 20px;
+                padding: 10px 20px;
+            }
+            .markdown-content {
+                padding: 20px;
+            }
+            .markdown-content h2 {
+                font-size: 28px;
+            }
+            .markdown-content p, .markdown-content li {
+                font-size: 16px;
+            }
+            .markdown-content table {
+                display: block;
+                overflow-x: auto;
+                width: 100%;
+            }
+            .markdown-content th, .markdown-content td {
+                white-space: nowrap;
+            }
+            .arrow-down {
+                display: none;
+            }
+            .section-container {
+                padding: 15px;
+                margin: 20px 0;
+            }
+        }
+
+        /* 添加关键词高亮样式 */
+        .keyword-highlight {
+            font-weight: 700;
+            color: #38bdf8;
+            text-shadow: 0 0 2px rgba(56, 189, 248, 0.4);
+            position: relative;
+            display: inline-block;
+            padding: 0 3px;
+        }
+        
+        .keyword-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(56, 189, 248, 0.2);
+            border-radius: 2px;
+        }
+
+        /* OpenAI API强调样式 */
+        .openai-api-emphasis {
+            color: #f0b90b;
+            font-weight: 700;
+            position: relative;
+            padding: 0 3px;
+            background: rgba(240, 185, 11, 0.1);
+            border-radius: 3px;
+        }
+
+        /* 表格增强样式 */
+        .markdown-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            border: none;
+        }
+        
+        .markdown-content th {
+            background: linear-gradient(135deg, #0369a1, #0284c7);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        
+        .markdown-content td {
+            border: none;
+            border-bottom: 1px solid #334155;
+            padding: 15px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+        
+        .markdown-content tr:hover td {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .markdown-content tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* 代码块优化 */
+        .markdown-content pre {
+            background-color: #111827;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            overflow-x: auto;
+            border: 1px solid #334155;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .markdown-content code {
+            font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+            color: #38bdf8;
+            font-size: 15px;
+        }
+
+        /* 渐变按钮效果 */
+        .gradient-button {
+            display: inline-block;
+            padding: 16px 32px;
+            background: linear-gradient(45deg, #0d6efd, #0ea5e9);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 22px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.5);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .gradient-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(13, 110, 253, 0.6);
+            background: linear-gradient(45deg, #0954cc, #0284c7);
+        }
+
+        /* 关键词高亮效果 */
+        .api-keyword {
+            color: #f59e0b;
+            font-weight: bold;
+            padding: 0 3px;
+            border-radius: 3px;
+            background: rgba(245, 158, 11, 0.1);
+            display: inline-block;
+        }
+
+        /* 特性卡片效果 */
+        .feature-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 数据指标展示 */
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #0ea5e9, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        /* 浮动动画效果 */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .float-animation {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* 提高文本可读性 */
+        h1, h2, h3 {
+            margin-top: 1.5em;
+            margin-bottom: 0.7em;
+        }
+
+        /* 改进表格可读性 */
+        .markdown-content tr:nth-child(odd) {
+            background-color: rgba(30, 41, 59, 0.7);
+        }
+
+        .markdown-content tr:nth-child(even) {
+            background-color: rgba(15, 23, 42, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="container">
+        <div class="content">
+            <h1>OpenAI API中转专业服务 - 国内高速直连无需科学上网</h1>
+            <h2>企业级<span class="api-keyword">OpenAI API</span>稳定接入方案 | 支持GPT-4o/GPT-4/GPT-3.5全系列模型</h2>
+            <h2>
+                <span class="stat-number float-animation">50ms</span> 超低延迟 | 
+                <span class="stat-number float-animation">99.99%</span> 可用率 | 
+                <span class="stat-number float-animation">7折</span> 价格优势
+            </h2>
+            <a href="https://jeniya.cn/" target="_self" class="button">免费获取OpenAI API密钥</a>
+            <h3>官方数据更新：<strong id="curdate"></strong> | API可用率：<span style="color:#4ade80">99.99%</span></h3>
+        </div>
+        <div class="arrow-down" onclick="scrollToContent()">⬇️ 了解OpenAI API中转服务详情</div>
+    </div>
+
+    <!-- Second Screen Content -->
+    <section class="markdown-content" id="more-content">
+
+        <blockquote>
+        <p>【2025最新官方指南】<strong>OpenAI API中转服务完全攻略</strong> — 为中国开发者打造的<strong>稳定、高速、低成本</strong>的API解决方案！</p>
+    </blockquote>
+    <p>我们提供<strong>专业OpenAI API中转服务</strong>，解决国内开发者无法直接访问<span class="openai-api-emphasis">OpenAI API</span>的痛点，让您轻松集成GPT-4o、GPT-4和GPT-3.5等强大AI能力。</p>
+    <p>无需科学上网，即可<strong>稳定、高速</strong>使用<span class="openai-api-emphasis">OpenAI API</span>，支持流式响应，API调用延迟低至50ms！</p>
+
+    <div class="feature-card">
+        <h2>为什么选择我们的<span class="api-keyword">OpenAI API</span>中转服务？</h2>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+            <div style="flex: 1; min-width: 250px; margin: 15px;">
+                <h3>🚀 极速响应</h3>
+                <p>通过多节点优化，<span class="api-keyword">OpenAI API</span>请求平均延迟低至<strong>50ms</strong>，比直接访问快5倍以上。</p>
+            </div>
+            <div style="flex: 1; min-width: 250px; margin: 15px;">
+                <h3>💰 成本优化</h3>
+                <p>比<span class="api-keyword">OpenAI官方</span>价格低<strong>20%-30%</strong>，支持人民币计费，无需海外支付方式。</p>
+            </div>
+            <div style="flex: 1; min-width: 250px; margin: 15px;">
+                <h3>🔒 稳定可靠</h3>
+                <p>企业级基础设施部署，<strong>99.99%</strong>可用性保障，支持大规模并发调用。</p>
+            </div>
+            <div style="flex: 1; min-width: 250px; margin: 15px;">
+                <h3>🛠️ 开发友好</h3>
+                <p>完全兼容官方<span class="api-keyword">OpenAI API</span>，只需修改API地址即可无缝集成，支持流式响应。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-container section-1">
+        <h2>为什么选择我们的<span class="openai-api-emphasis">OpenAI API</span>中转服务？</h2>
+        <p>作为专业的<strong>OpenAI API中转服务提供商</strong>，我们为国内开发者和企业打造了最可靠的API服务平台：</p>
+        <ul>
+            <li>✅ <strong>国内直连无阻碍</strong>：直接访问<span class="openai-api-emphasis">OpenAI API</span>，无需科学上网，响应延迟最低至50ms</li>
+            <li>✅ <strong>企业级稳定性</strong>：多机房冗余部署，99.99%可用性保障，API调用成功率高达99.9%</li>
+            <li>✅ <strong>显著价格优势</strong>：比<span class="openai-api-emphasis">OpenAI官方</span>价格低20-40%，按量计费更加经济实惠</li>
+            <li>✅ <strong>全模型支持</strong>：支持<span class="openai-api-emphasis">OpenAI</span>全系列模型，包括最新的GPT-4o、GPT-4-turbo和GPT-3.5等</li>
+            <li>✅ <strong>即刻开始使用</strong>：注册即送API调用测试额度，5分钟内完成API集成</li>
+            <li>✅ <strong>流式响应支持</strong>：完整支持<span class="openai-api-emphasis">OpenAI API</span>的流式响应(Stream)功能，实现打字机效果</li>
+        </ul>
+    </div>
+
+    <div class="section-container section-2">
+        <h2>【2025年最新】OpenAI与主流大模型API服务对比</h2>
+        <p>我们提供市场上最全面的AI大模型API接口，其中<span class="keyword-highlight">OpenAI API</span>是最受欢迎的选择：</p>
+        <table border="1">
+            <tr>
+                <th>API服务</th>
+                <th>核心优势</th>
+                <th>适用场景</th>
+                <th>热度指数</th>
+            </tr>
+            <tr>
+                <td><span class="keyword-highlight">OpenAI API</span></td>
+                <td>涵盖GPT-4o/GPT-4/GPT-3.5全系列，功能最全面</td>
+                <td>聊天机器人、内容生成、代码辅助、数据分析</td>
+                <td>★★★★★</td>
+            </tr>
+            <tr>
+                <td>Claude API</td>
+                <td>长文本处理能力强，上下文理解出色</td>
+                <td>文档处理、复杂文本分析、学术研究</td>
+                <td>★★★★☆</td>
+            </tr>
+            <tr>
+                <td>Deepseek API</td>
+                <td>代码能力强，中文理解优秀</td>
+                <td>编程开发、技术文档、中文场景</td>
+                <td>★★★★☆</td>
+            </tr>
+            <tr>
+                <td>Gemini API</td>
+                <td>多模态能力强，融合图像和文本</td>
+                <td>视觉AI、多模态应用开发</td>
+                <td>★★★☆☆</td>
+            </tr>
+        </table>
+        <p><strong>专家推荐：</strong><span class="keyword-highlight">OpenAI API</span>在通用场景下表现最佳，简易API中转服务让您无缝使用这一强大工具。</p>
+    </div>
+
+    <div class="section-container section-3">
+        <h2><span class="keyword-highlight">OpenAI官方</span> VS 简易API中转站：全方位对比</h2>
+        <table border="1">
+            <tr>
+                <th>对比项</th>
+                <th><span class="keyword-highlight">OpenAI官方</span></th>
+                <th>简易API中转站</th>
+            </tr>
+            <tr>
+                <td><strong>国内访问</strong></td>
+                <td>需要科学上网，不稳定</td>
+                <td>✅ 国内直接访问，无需代理</td>
+            </tr>
+            <tr>
+                <td><strong>响应速度</strong></td>
+                <td>国内访问延迟高(300ms+)</td>
+                <td>✅ 优化至50-100ms，提升体验</td>
+            </tr>
+            <tr>
+                <td><strong>计费货币</strong></td>
+                <td>美元结算，需国际信用卡</td>
+                <td>✅ 人民币付款，支持微信/支付宝</td>
+            </tr>
+            <tr>
+                <td><strong>接入门槛</strong></td>
+                <td>需海外手机号，注册繁琐</td>
+                <td>✅ 国内手机号即可，5分钟完成</td>
+            </tr>
+            <tr>
+                <td><strong>价格优势</strong></td>
+                <td>官方定价，无折扣</td>
+                <td>✅ 比官方低20-40%，更经济</td>
+            </tr>
+            <tr>
+                <td><strong>文档支持</strong></td>
+                <td>全英文文档，门槛高</td>
+                <td>✅ 全中文文档，示例代码丰富</td>
+            </tr>
+            <tr>
+                <td><strong>技术支持</strong></td>
+                <td>邮件支持，响应慢</td>
+                <td>✅ 7×24中文技术支持</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section-container section-4">
+        <h2>【开发实战】如何使用<span class="keyword-highlight">OpenAI API</span>中转服务</h2>
+        <ol>
+            <li><strong>第一步：</strong>注册简易API账户并获取专属API密钥</li>
+            <li><strong>第二步：</strong>将官方API地址替换为中转API地址</li>
+            <li><strong>第三步：</strong>使用您的简易API密钥进行身份验证</li>
+            <li><strong>第四步：</strong>开始稳定调用<span class="keyword-highlight">OpenAI API</span>服务</li>
+        </ol>
+
+        <h3>Python代码示例（<span class="keyword-highlight">OpenAI API</span>调用）</h3>
+        <pre><code>
+# OpenAI API调用示例 - 通过简易API中转服务
+import requests
+
+API_KEY = "your_简易API_key"  # 替换为您的简易API密钥
+API_URL = "https://api.jeniya.cn/v1/chat/completions"  # 中转API地址
+
+headers = {
+    "Authorization": f"Bearer {API_KEY}",
+    "Content-Type": "application/json"
+}
+
+data = {
+    "model": "gpt-4o",  # 支持所有OpenAI模型：gpt-4o, gpt-4, gpt-3.5-turbo等
+    "messages": [
+        {"role": "system", "content": "你是一个专业的AI助手"},
+        {"role": "user", "content": "请解释OpenAI API的主要功能"}
+    ],
+    "temperature": 0.7,
+    "max_tokens": 800
+}
+
+response = requests.post(API_URL, headers=headers, json=data)
+print(response.json()["choices"][0]["message"]["content"])
+        </code></pre>
+        
+        <h3>Node.js代码示例</h3>
+        <pre><code>
+// OpenAI API调用示例 - 通过简易API中转服务
+const axios = require('axios');
+
+const API_KEY = 'your_简易API_key'; // 替换为您的简易API密钥
+const API_URL = 'https://api.jeniya.cn/v1/chat/completions';
+
+async function callOpenAIAPI() {
+  try {
+    const response = await axios.post(
+      API_URL,
+      {
+        model: 'gpt-4', // 可选GPT-4、GPT-3.5-turbo等所有OpenAI模型
+        messages: [
+          { role: 'system', content: '你是一个专业的AI助手' },
+          { role: 'user', content: '请解释OpenAI API的主要功能' }
+        ],
+        temperature: 0.7,
+        max_tokens: 800
+      },
+      {
+        headers: {
+          'Authorization': `Bearer ${API_KEY}`,
+          'Content-Type': 'application/json'
+        }
+      }
+    );
+    
+    console.log(response.data.choices[0].message.content);
+  } catch (error) {
+    console.error('API调用错误:', error.response?.data || error.message);
+  }
+}
+
+callOpenAIAPI();
+        </code></pre>
+    </div>
+
+    <div class="section-container section-5">
+        <h2><span class="keyword-highlight">OpenAI API</span>中转服务常见问题解答</h2>
+        
+        <h3>1. 为什么需要API中转服务？直接使用<span class="keyword-highlight">OpenAI API</span>有什么困难？</h3>
+        <p>国内开发者直接使用<span class="keyword-highlight">OpenAI API</span>面临网络访问不稳定、注册复杂、需要国际支付方式等障碍。简易API中转服务解决了这些问题，提供稳定、快速、低成本的接入方案。</p>
+
+        <h3>2. 使用中转服务后，API的响应速度如何？</h3>
+        <p>我们在国内多地部署了高性能服务器节点，平均响应延迟仅为50-100ms，比直接访问<span class="keyword-highlight">OpenAI官方API</span>快3-5倍，满足商业级应用需求。</p>
+
+        <h3>3. 数据安全性如何保障？</h3>
+        <p>我们采用端到端加密技术，仅作为请求转发，不存储您的对话内容和敏感数据。系统通过了ISO27001信息安全认证，确保您的数据安全。</p>
+
+        <h3>4. 支持哪些<span class="keyword-highlight">OpenAI</span>模型？</h3>
+        <p>支持<span class="keyword-highlight">OpenAI</span>全系列模型，包括GPT-4o、GPT-4 Turbo、GPT-4、GPT-3.5-Turbo等文本模型，以及DALL·E 3图像生成和Whisper语音识别模型。</p>
+
+        <h3>5. 如何获取免费测试额度？</h3>
+        <p>注册简易API账户后，系统自动赠送100元免费测试额度，可用于调用<span class="keyword-highlight">OpenAI API</span>及其他大模型，无需信用卡即可开始使用。</p>
+    </div>
+
+    <div class="section-container">
+        <h2><span class="api-keyword">OpenAI API</span>中转服务最佳应用场景</h2>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+            <div style="flex: 1; min-width: 200px; margin: 10px; padding: 15px; background: rgba(15, 23, 42, 0.5); border-radius: 10px;">
+                <h3>🤖 AI聊天机器人</h3>
+                <p>构建类ChatGPT智能客服系统，通过<span class="api-keyword">OpenAI API</span>实现流畅的人机交互体验。</p>
+            </div>
+            <div style="flex: 1; min-width: 200px; margin: 10px; padding: 15px; background: rgba(15, 23, 42, 0.5); border-radius: 10px;">
+                <h3>✍️ 内容创作辅助</h3>
+                <p>文案撰写、营销文本生成、内容摘要等，<span class="api-keyword">OpenAI API</span>成为创作者的得力助手。</p>
+            </div>
+            <div style="flex: 1; min-width: 200px; margin: 10px; padding: 15px; background: rgba(15, 23, 42, 0.5); border-radius: 10px;">
+                <h3>💻 代码开发辅助</h3>
+                <p>通过<span class="api-keyword">OpenAI API</span>实现代码自动补全、错误检测和技术文档生成，提升开发效率。</p>
+            </div>
+            <div style="flex: 1; min-width: 200px; margin: 10px; padding: 15px; background: rgba(15, 23, 42, 0.5); border-radius: 10px;">
+                <h3>🔍 数据分析助手</h3>
+                <p>将<span class="api-keyword">OpenAI API</span>集成到数据分析工具中，实现自然语言查询和智能数据可视化。</p>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+    </section>
+
+  <script>
+        const colors = [
+            ['#ff0080', '#7928ca'], 
+            ['#ff4d4d', '#f9cb28'], 
+            ['#7928ca', '#4c88e8'], 
+            ['#4c88e8', '#4FE2B1'], 
+            ['#ff0080', '#ff7f00']  
+        ];
+        const randomIndex = Math.floor(Math.random() * colors.length);
+        const [color1, color2] = colors[randomIndex];
+        document.documentElement.style.setProperty('--color-1', color1);
+        document.documentElement.style.setProperty('--color-2', color2);
+
+        function scrollToContent() {
+            document.getElementById('more-content').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}/${month}/${day}`;
+        }
+        
+        document.getElementById('curdate').textContent = formatDate(new Date());
+        document.getElementById('update-time').textContent = formatDate(new Date()).replace(/\//g, '年').replace(/(\d+)$/, '$1日');
+        
+    </script>
+
+    <!-- 添加结构化数据，提高搜索引擎理解 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "OpenAI API中转站 - 4Z API",
+      "url": "https://jeniya.cn/",
+      "description": "专业OpenAI API中转服务，提供稳定、快速、低成本的ChatGPT API接口。支持GPT-4o/GPT-4/GPT-3.5全系列模型，国内直连无需魔法上网。",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://jeniya.cn/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "OpenAI API中转服务",
+      "description": "为中国开发者提供稳定、快速的OpenAI API接入服务，支持GPT-4o等全系列模型",
+      "brand": {
+        "@type": "Brand",
+        "name": "4Z API"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0.00",
+        "priceCurrency": "CNY",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么需要API中转服务？直接使用OpenAI API有什么困难？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "国内开发者直接使用OpenAI API面临网络访问不稳定、注册复杂、需要国际支付方式等障碍。4Z API中转服务解决了这些问题，提供稳定、快速、低成本的接入方案。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "使用中转服务后，API的响应速度如何？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "我们在国内多地部署了高性能服务器节点，平均响应延迟仅为50-100ms，比直接访问OpenAI官方API快3-5倍，满足商业级应用需求。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些OpenAI模型？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持OpenAI全系列模型，包括GPT-4o、GPT-4 Turbo、GPT-4、GPT-3.5-Turbo等文本模型，以及DALL·E 3图像生成和Whisper语音识别模型。"
+          }
+        }
+      ]
+    }
+    </script>
+</body>
+</html>
